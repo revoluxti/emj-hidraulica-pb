@@ -1,0 +1,3 @@
+# Libera todos os buscadores. Acrescentar a linha "Sitemap:" quando houver domínio.
+User-agent: *
+Allow: /
