@@ -17,7 +17,7 @@ body {
   color-scheme: light;
   background: var(--fundo);
   color: #fff;
-  font: 17px/1.55 Outfit, 'Segoe UI', sans-serif;
+  font: 17px/1.55 'Outfit Variable', 'Segoe UI', sans-serif;
   overflow-x: clip;
 }
 h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
@@ -95,7 +95,7 @@ a { color: inherit; }
   min-height: 50px; padding: 8px 22px;
   border: 2px solid var(--tinta); border-radius: 8px;
   background: var(--tinta); color: #fff; text-shadow: none;
-  font: 600 17px/1.2 Outfit, 'Segoe UI', sans-serif; text-decoration: none; cursor: pointer;
+  font: 600 17px/1.2 'Outfit Variable', 'Segoe UI', sans-serif; text-decoration: none; cursor: pointer;
 }
 .botao:hover { background: #3a3832; }
 .botao .icone { width: 26px; height: 26px; }
@@ -139,7 +139,7 @@ a { color: inherit; }
 .carriola h3 { display: flex; align-items: center; gap: 10px; font-size: 22px; }
 .carriola li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 0; }
 .quantidade { display: flex; align-items: center; gap: 8px; }
-.quantidade button { width: 44px; height: 44px; border: 2px solid var(--tinta); border-radius: 8px; background: none; color: inherit; font: 600 20px/1 Outfit, sans-serif; cursor: pointer; }
+.quantidade button { width: 44px; height: 44px; border: 2px solid var(--tinta); border-radius: 8px; background: none; color: inherit; font: 600 20px/1 'Outfit Variable', sans-serif; cursor: pointer; }
 .total { display: flex; justify-content: space-between; align-items: baseline; padding-top: 12px; border-top: 2px solid var(--tinta); }
 .total strong { font-size: 26px; }
 
@@ -161,7 +161,7 @@ a { color: inherit; }
 .corpo label { font-size: 16px; font-weight: 500; }
 .corpo :is(input:not([type='radio'], [type='checkbox']), select, textarea) {
   display: block; width: 100%; min-height: 48px; margin-top: 5px; padding: 10px 12px;
-  border: 0; border-radius: 6px; background: #fff; color: var(--tinta); font: 17px/1.4 Outfit, sans-serif;
+  border: 0; border-radius: 6px; background: #fff; color: var(--tinta); font: 17px/1.4 'Outfit Variable', sans-serif;
 }
 .corpo :focus-visible { outline-color: var(--amarelo); }
 .tipo { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0; padding: 0; border: 0; }
@@ -172,6 +172,11 @@ a { color: inherit; }
 .tipo input:focus-visible + span { outline: 3px solid #fff; outline-offset: 2px; }
 .aceite { display: flex; gap: 12px; align-items: center; min-height: 44px; }
 .aceite input { flex: none; width: 24px; height: 24px; margin: 0; accent-color: var(--tinta); }
+
+/* Mensagem de erro de cada campo */
+.erro { display: block; margin-top: 6px; padding: 4px 10px; border-radius: 6px; background: #fff; color: #971a13; font-size: 15px; font-weight: 500; line-height: 1.35; }
+.corpo [aria-invalid] { outline: 3px solid var(--amarelo); outline-offset: 1px; }
+button:disabled { opacity: .45; cursor: not-allowed; }
 
 /* ---------- Rodapé ---------- */
 /* Altura mínima para o menu conseguir marcar Contato no fim da página */

@@ -5,7 +5,7 @@ import { Secao } from './components/Secao';
 import { FormularioHidrante, type TipoPedido } from './components/FormularioHidrante';
 import { Icone } from './components/Icone';
 import { ImagemFita } from './components/ImagemFita';
-import { Lojinha, type Carriola } from './components/Lojinha';
+import { Lojinha, mudarQuantidade, type Carriola } from './components/Lojinha';
 import { contato, primeirosPassos, secoes, servicos, type IdSecao } from './data/conteudo';
 
 // Imagens provisórias, recortadas dos materiais que o Edson já usa.
@@ -39,8 +39,10 @@ function useSecaoAtiva(): IdSecao {
 
 export function App() {
   const ativa = useSecaoAtiva();
+  // O tipo do pedido fica aqui porque os botões do Início e do Plantão também o escolhem.
   const [tipo, setTipo] = useState<TipoPedido>('urgente');
-  const [carriola, setCarriola] = useState<Carriola>({ torneira: 1 });
+  // A carriola começa vazia e vive só na memória: nada é salvo no navegador.
+  const [carriola, setCarriola] = useState<Carriola>({});
   const itensNoCarrinho = Object.values(carriola).reduce((a, b) => a + b, 0);
 
   return (
@@ -120,7 +122,7 @@ export function App() {
           </div>
           <Lojinha
             carriola={carriola}
-            aoMudar={(id, quantidade) => setCarriola((atual) => ({ ...atual, [id]: quantidade }))}
+            aoMudar={(id, quantidade) => setCarriola((atual) => mudarQuantidade(atual, id, quantidade))}
           />
         </Secao>
 
@@ -146,7 +148,7 @@ export function App() {
                 <Icone nome="local" /> {contato.endereco}
               </p>
               <p>
-                <Icone nome="instagram" /> <a href={contato.instagram.link}>{contato.instagram.texto}</a>
+                <Icone nome="instagram" /> <a href={contato.instagram.link} target="_blank" rel="noopener noreferrer">{contato.instagram.texto}</a>
               </p>
               <p>
                 <Icone nome="whatsapp" />{' '}
