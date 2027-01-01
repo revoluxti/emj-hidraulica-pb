@@ -1,0 +1,9 @@
+cd F:\projetos_andamento\emj-hidraulica-pb
+git add .github site-novo
+git commit -m "Novo site em React com TypeScript"
+git push origin master
+
+npm install
+npm run dev
+
+
