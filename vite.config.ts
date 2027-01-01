@@ -19,9 +19,12 @@ const politica = [
 const seguranca: Plugin = {
   name: 'politica-de-seguranca',
   apply: 'build',
-  transformIndexHtml: () => [
-    { tag: 'meta', attrs: { 'http-equiv': 'Content-Security-Policy', content: politica }, injectTo: 'head-prepend' },
-  ],
+  transformIndexHtml(html) {
+    const marca = '<!-- POLITICA-DE-SEGURANCA -->';
+    // Sem a marca o site iria ao ar desprotegido, então é melhor parar a publicação.
+    if (!html.includes(marca)) throw new Error(`Falta ${marca} no index.html`);
+    return html.replace(marca, `<meta http-equiv="Content-Security-Policy" content="${politica}" />`);
+  },
 };
 
 // Configuração do Vite.
